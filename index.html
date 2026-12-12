@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Polina — Homework: Present Simple (He / She / It) &amp; Hobbies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --wine: #5C1E2E;
+    --wine-dark: #431320;
+    --wine-soft: #F7ECEF;
+    --gold: #B8873A;
+    --gold-soft: #FBF4E6;
+    --bg: #F3E8E2;
+    --card: #FDF9F6;
+    --ink: #2A1D21;
+    --muted: #644E54;
+    --border: #E5D5CE;
+    --green: #3D6B52;
+    --green-soft: #E9F3ED;
+    --red: #9B2E22;
+    --red-soft: #FBECEB;
+    --shadow: 0 10px 28px rgba(92, 30, 46, 0.08);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(253, 249, 246, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 18px;
+  }
+  .topbar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    background: var(--wine);
+    color: #fff;
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  .brand-title { font-weight: 700; font-size: 14px; color: var(--wine); }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .voice-select {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--wine);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 10px;
+    max-width: 195px;
+    cursor: pointer;
+  }
+  .score-pill {
+    background: var(--gold-soft);
+    border: 1px solid #E8D2A6;
+    color: var(--wine);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+
+  main {
+    max-width: 860px;
+    margin: 22px auto 0;
+    padding: 0 18px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--wine) 0%, #7A2B40 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #FBF4E6;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    margin: 0 0 8px;
+    font-size: 26px;
+    color: #fff;
+  }
+  .hero p {
+    margin: 0;
+    color: #F7ECEF;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) {
+    .card, .hero { padding: 20px 16px; }
+  }
+
+  .ex-label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-family: 'Lora', serif;
+    color: var(--wine);
+    font-size: 21px;
+    margin: 0 0 6px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+  }
+
+  .q-block {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--wine);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover { border-color: var(--wine); background: var(--wine-soft); }
+  .opt-btn.selected { background: var(--wine); border-color: var(--wine); color: #fff; }
+  .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .opt-btn.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.16s, transform 0.12s;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-outline { background: transparent; color: var(--wine); border: 1.5px solid var(--wine); }
+  .btn-outline:hover { background: var(--wine-soft); }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: #9F712B; }
+  .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 9px; }
+
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: var(--wine-soft);
+    border: 1px solid #E5CFD5;
+    border-radius: 14px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+  }
+  .speed-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--wine);
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .speed-toggle.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+  .story-box {
+    display: none;
+    background: #fff;
+    border: 1px dashed var(--gold);
+    border-radius: 14px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .story-box.open { display: block; }
+
+  .text-input {
+    font-family: inherit;
+    font-size: 14.5px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    width: 100%;
+  }
+  .text-input:focus { outline: none; border-color: var(--wine); }
+  .inline-input {
+    width: 155px;
+    display: inline-block;
+    padding: 6px 10px;
+    margin: 0 4px;
+  }
+
+  .fb-msg {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 7px;
+    min-height: 18px;
+  }
+  .fb-ok { color: var(--green); }
+  .fb-err { color: var(--red); }
+
+  .status-banner {
+    display: none;
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .status-banner.ok {
+    display: block;
+    background: var(--green-soft);
+    border: 1.5px solid var(--green);
+    color: var(--green);
+  }
+  .status-banner.err {
+    display: block;
+    background: var(--red-soft);
+    border: 1.5px solid var(--red);
+    color: var(--red);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">Polina • Homework</span>
+      <span class="brand-title">Present Simple: He / She / It</span>
+    </div>
+    <div class="topbar-right">
+      <select id="voiceSelect" class="voice-select" title="Classical English Voice"></select>
+      <div class="score-pill">⭐ <span id="scoreVal">0</span> / <span id="totalVal">32</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-tag">Beginner • Chicago Series • 15–20 min</div>
+    <h1>Homework: He / She / It &amp; Friends' Hobbies</h1>
+    <p>Complete all 7 short exercises, listen carefully to the clear endings, and tap <strong>Send Homework to Teacher</strong> at the bottom when you finish!</p>
+  </section>
+
+  <!-- EX 1: VOCABULARY -->
+  <section class="card">
+    <div class="ex-label">Exercise 1 • Vocabulary</div>
+    <h2>Match the Hobby or Phrase</h2>
+    <p class="lead">Choose the correct word or phrase to complete each sentence.</p>
+    <div id="ex1Box"></div>
+  </section>
+
+  <!-- EX 2: PRONUNCIATION -->
+  <section class="card">
+    <div class="ex-label">Exercise 2 • Pronunciation</div>
+    <h2>Listen &amp; Sort the Ending: /s/, /z/, or /ɪz/</h2>
+    <p class="lead">Tap 🔊 to hear the verb clearly, then choose the final sound you hear.</p>
+    <div class="audio-bar">
+      <button class="speed-toggle" id="pronSlowBtn" onclick="togglePronSlow()">🐢 Slow mode: OFF</button>
+      <span style="font-size:13px; color:var(--muted);">Listen to every final sound — no swallowed endings!</span>
+    </div>
+    <div id="ex2Box"></div>
+  </section>
+
+  <!-- EX 3: GRAMMAR CHOICE -->
+  <section class="card">
+    <div class="ex-label">Exercise 3 • Grammar Focus</div>
+    <h2>Choose the Right Form (He / She / It)</h2>
+    <p class="lead">Remember: positive takes <strong>-s / -es</strong>, and <strong>doesn't / Does</strong> uses the base verb!</p>
+    <div id="ex3Box"></div>
+  </section>
+
+  <!-- EX 4: TYPE THE VERB -->
+  <section class="card">
+    <div class="ex-label">Exercise 4 • Spelling &amp; Forms</div>
+    <h2>Type the Correct Verb Form</h2>
+    <p class="lead">Write the Present Simple form for <strong>he / she / it</strong> and press <strong>Check</strong>.</p>
+    <div id="ex4Box"></div>
+  </section>
+
+  <!-- EX 5: FIX THE MISTAKE -->
+  <section class="card">
+    <div class="ex-label">Exercise 5 • Detective Check</div>
+    <h2>Fix the Mistake</h2>
+    <p class="lead">Each sentence has one grammar mistake. Choose the correct version.</p>
+    <div id="ex5Box"></div>
+  </section>
+
+  <!-- EX 6: LISTENING & READING -->
+  <section class="card">
+    <div class="ex-label">Exercise 6 • Listening &amp; Reading</div>
+    <h2>Mia's Saturday in Chicago</h2>
+    <p class="lead">Listen first (keep the text hidden if you can!), then answer True or False.</p>
+    <div class="audio-bar">
+      <button class="btn" onclick="playStory()">▶ Play Audio</button>
+      <button class="btn btn-outline btn-sm" onclick="stopAudio()">⏹ Stop</button>
+      <button class="speed-toggle" id="storySlowBtn" onclick="toggleStorySlow()">🐢 Slow speed</button>
+      <button class="btn btn-outline btn-sm" id="storyTransBtn" onclick="toggleStoryText()">👁 Show text</button>
+    </div>
+    <div class="story-box" id="storyBox">
+      <p style="margin:0;">On Saturday morning, Mia does not go to school. She wakes up at nine and drinks warm tea by the window. After breakfast, she draws in her sketchbook and takes photos of the street. In the afternoon, she rides her bike to the park and meets Alex. Mia does not play the guitar, so she listens to Sam's music instead. In the evening, she watches a film with her family and bakes apple pie.</p>
+    </div>
+    <div id="ex6Box"></div>
+  </section>
+
+  <!-- EX 7: WRITING -->
+  <section class="card">
+    <div class="ex-label">Exercise 7 • Mini Writing</div>
+    <h2>Write 4 Sentences About a Friend or Family Member</h2>
+    <p class="lead">Use <strong>he</strong> or <strong>she</strong> in every sentence. Your teacher will read these!</p>
+    <div class="q-block">
+      <div class="q-title"><span>1. Name &amp; city (e.g. My friend Anna lives in...)</span></div>
+      <input class="text-input" id="w1" placeholder="Write your sentence here..." />
+    </div>
+    <div class="q-block">
+      <div class="q-title"><span>2. A hobby he/she does in free time (verb + -s/-es)</span></div>
+      <input class="text-input" id="w2" placeholder="In his / her free time, he / she..." />
+    </div>
+    <div class="q-block">
+      <div class="q-title"><span>3. Something he/she doesn't do (doesn't + verb)</span></div>
+      <input class="text-input" id="w3" placeholder="He / She doesn't..." />
+    </div>
+    <div class="q-block">
+      <div class="q-title"><span>4. One Sunday activity</span></div>
+      <input class="text-input" id="w4" placeholder="On Sunday, he / she..." />
+    </div>
+  </section>
+
+  <!-- SUBMIT TO TEACHER -->
+  <section class="card">
+    <div class="ex-label">Finish &amp; Send</div>
+    <h2>How Was This Homework?</h2>
+    <p class="lead">Choose your mood and send your score and answers directly to your teacher.</p>
+
+    <div class="opt-row" style="margin-bottom:18px;" id="moodRow">
+      <button class="opt-btn" onclick="pickMood(this,'Easy and fun!')">🌟 Easy and fun!</button>
+      <button class="opt-btn" onclick="pickMood(this,'Good, a little challenging')">🙂 Good, a little challenging</button>
+      <button class="opt-btn" onclick="pickMood(this,'Tricky, need help next lesson')">🤔 Tricky, need help next lesson</button>
+    </div>
+
+    <button class="btn btn-gold" id="submitBtn" onclick="submitHomework()">📨 Send Homework to Teacher</button>
+    <div id="submitStatus" class="status-banner"></div>
+  </section>
+</main>
+
+<script>
+// ==========================================
+// CLASSICAL ENGLISH VOICE ENGINE
+// ==========================================
+let englishVoices = [];
+let selectedVoice = null;
+
+const CLASSICAL_PRIORITY = [
+  'Google UK English Female',
+  'Microsoft Libby Online (Natural)',
+  'Microsoft Sonia Online (Natural)',
+  'Serena',
+  'Martha',
+  'Google UK English Male',
+  'Microsoft Ryan Online (Natural)',
+  'Daniel',
+  'Google US English',
+  'Microsoft Aria Online (Natural)',
+  'Microsoft Jenny Online (Natural)',
+  'Samantha',
+  'Karen'
+];
+
+function scoreVoice(v) {
+  const name = v.name || '';
+  if (/russian|ru-|ru_|compact|eloquence|zarvox|trinoids|bubbles|albert|bad news|bells|boing|cellos|deranged|good news|hysterical|pipe organ|whisper/i.test(name)) return -100;
+  let s = 0;
+  const idx = CLASSICAL_PRIORITY.findIndex(p => name.toLowerCase().includes(p.toLowerCase()));
+  if (idx !== -1) s += (100 - idx * 3);
+  if (/en[-_]GB/i.test(v.lang)) s += 25;
+  else if (/en[-_]US/i.test(v.lang)) s += 15;
+  if (/natural|online|google|enhanced|premium/i.test(name)) s += 12;
+  return s;
+}
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const all = window.speechSynthesis.getVoices() || [];
+  englishVoices = all
+    .filter(v => /^(en|en[-_])/i.test(v.lang))
+    .filter(v => scoreVoice(v) > -50)
+    .sort((a, b) => scoreVoice(b) - scoreVoice(a));
+
+  const sel = document.getElementById('voiceSelect');
+  sel.innerHTML = '';
+  if (!englishVoices.length) {
+    const o = document.createElement('option');
+    o.textContent = 'Default English Voice';
+    sel.appendChild(o);
+    return;
+  }
+  englishVoices.forEach((v, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = `🎙 ${v.name.replace('Microsoft ','').replace(' Online (Natural)','')} (${v.lang})`;
+    sel.appendChild(o);
+  });
+  selectedVoice = englishVoices[0];
+}
+document.getElementById('voiceSelect').addEventListener('change', (e) => {
+  const idx = parseInt(e.target.value, 10);
+  if (englishVoices[idx]) selectedVoice = englishVoices[idx];
+});
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function stopAudio() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function speakText(text, slow = false) {
+  stopAudio();
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = (selectedVoice && selectedVoice.lang) || 'en-GB';
+  if (selectedVoice) u.voice = selectedVoice;
+  u.rate = slow ? 0.68 : 0.88;
+  u.pitch = 1.0;
+  window.speechSynthesis.speak(u);
+}
+
+function speakSentences(arr, slow = false) {
+  stopAudio();
+  if (!('speechSynthesis' in window)) return;
+  let i = 0;
+  function next() {
+    if (i >= arr.length) return;
+    const u = new SpeechSynthesisUtterance(arr[i++]);
+    u.lang = (selectedVoice && selectedVoice.lang) || 'en-GB';
+    if (selectedVoice) u.voice = selectedVoice;
+    u.rate = slow ? 0.68 : 0.88;
+    u.onend = () => setTimeout(next, 240);
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+
+// ==========================================
+// TRACKING ANSWERS & SCORE
+// ==========================================
+const answerLog = {}; // key -> { ex, prompt, studentAns, correctAns, isCorrect }
+let totalQuestions = 0;
+
+function updateScoreUI() {
+  const correctCount = Object.values(answerLog).filter(x => x.isCorrect).length;
+  document.getElementById('scoreVal').textContent = correctCount;
+  document.getElementById('totalVal').textContent = totalQuestions;
+}
+
+function buildMC(containerId, exLabel, items, hasAudio = false, audioMode = 'prompt') {
+  const box = document.getElementById(containerId);
+  items.forEach((item, idx) => {
+    totalQuestions++;
+    const key = `${containerId}_${idx}`;
+    const div = document.createElement('div');
+    div.className = 'q-block';
+
+    const audioBtnHtml = hasAudio
+      ? `<button class="btn btn-outline btn-sm" onclick="speakMC('${(item.audio || item.q).replace(/'/g, "\\'")}', '${audioMode}')">🔊 Listen</button>`
+      : '';
+
+    div.innerHTML = `<div class="q-title"><span>${item.q}</span>${audioBtnHtml}</div><div class="opt-row"></div><div class="fb-msg"></div>`;
+    const row = div.querySelector('.opt-row');
+    const fb = div.querySelector('.fb-msg');
+
+    item.opts.forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = opt;
+      b.onclick = () => {
+        row.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('correct','wrong'));
+        const ok = opt === item.ans;
+        b.classList.add(ok ? 'correct' : 'wrong');
+        fb.className = 'fb-msg ' + (ok ? 'fb-ok' : 'fb-err');
+        fb.textContent = ok ? '✓ Correct!' : 'Not quite — try again!';
+        answerLog[key] = {
+          ex: exLabel,
+          prompt: item.q,
+          studentAns: opt,
+          correctAns: item.ans,
+          isCorrect: ok
+        };
+        updateScoreUI();
+      };
+      row.appendChild(b);
+    });
+    box.appendChild(div);
+  });
+}
+
+let pronSlow = false;
+function togglePronSlow() {
+  pronSlow = !pronSlow;
+  const b = document.getElementById('pronSlowBtn');
+  b.classList.toggle('active', pronSlow);
+  b.textContent = pronSlow ? '🐢 Slow mode: ON' : '🐢 Slow mode: OFF';
+}
+function speakMC(txt, mode) {
+  speakText(txt, mode === 'pron' ? pronSlow : false);
+}
+
+// ==========================================
+// EXERCISE DATA (32 AUTO-GRADED ITEMS)
+// ==========================================
+const ex1Items = [
+  { q: "1. Sam sits in the park and ___.", audio: "Sam sits in the park and plays the guitar.", opts: ["plays the guitar", "bakes a bike", "studies photos"], ans: "plays the guitar" },
+  { q: "2. Mia has a camera. She loves to ___ of Chicago.", audio: "Mia has a camera. She loves to take photos of Chicago.", opts: ["watch films", "take photos", "teach"], ans: "take photos" },
+  { q: "3. On Sunday, he ___ chocolate cookies in the oven.", audio: "On Sunday, he bakes chocolate cookies in the oven.", opts: ["draws", "rides", "bakes"], ans: "bakes" },
+  { q: "4. She uses a pencil to ___ in her sketchbook.", audio: "She uses a pencil to draw in her sketchbook.", opts: ["draw", "bake", "teach"], ans: "draw" },
+  { q: "5. Sam ___ music at college.", audio: "Sam studies music at college.", opts: ["rides", "studies", "watches"], ans: "studies" },
+  { q: "6. In his ___, he meets friends at a cafe.", audio: "In his free time, he meets friends at a cafe.", opts: ["after school", "free time", "ride a bike"], ans: "free time" }
+];
+buildMC('ex1Box', 'Ex 1: Vocabulary', ex1Items, true, 'normal');
+
+const ex2Items = [
+  { q: "1. bakes", audio: "bakes", opts: ["/s/", "/z/", "/ɪz/"], ans: "/s/" },
+  { q: "2. plays", audio: "plays", opts: ["/s/", "/z/", "/ɪz/"], ans: "/z/" },
+  { q: "3. watches", audio: "watches", opts: ["/s/", "/z/", "/ɪz/"], ans: "/ɪz/" },
+  { q: "4. takes", audio: "takes", opts: ["/s/", "/z/", "/ɪz/"], ans: "/s/" },
+  { q: "5. studies", audio: "studies", opts: ["/s/", "/z/", "/ɪz/"], ans: "/z/" },
+  { q: "6. teaches", audio: "teaches", opts: ["/s/", "/z/", "/ɪz/"], ans: "/ɪz/" }
+];
+buildMC('ex2Box', 'Ex 2: Pronunciation -s/-es', ex2Items, true, 'pron');
+
+const ex3Items = [
+  { q: "1. Alex's sister ___ her bike by the lake.", opts: ["ride", "rides", "riding"], ans: "rides" },
+  { q: "2. Sam ___ watch TV after school.", opts: ["don't", "doesn't", "not"], ans: "doesn't" },
+  { q: "3. ___ Mia draw every day?", opts: ["Do", "Does", "Is"], ans: "Does" },
+  { q: "4. Does Sam live in Chicago? — Yes, he ___.", opts: ["do", "does", "lives"], ans: "does" },
+  { q: "5. He ___ an acoustic guitar.", opts: ["have", "haves", "has"], ans: "has" },
+  { q: "6. Does she like loud parties? — No, she ___.", opts: ["don't", "doesn't", "isn't"], ans: "doesn't" }
+];
+buildMC('ex3Box', 'Ex 3: Grammar Choice', ex3Items, false);
+
+// EX 4: TYPE THE VERB (6 items)
+const ex4Items = [
+  { pre: "1. Sam ", verb: "(study)", post: " music at college.", ans: ["studies"] },
+  { pre: "2. Mia ", verb: "(watch)", post: " films on Saturday evening.", ans: ["watches"] },
+  { pre: "3. He ", verb: "(bake)", post: " cookies for his friends.", ans: ["bakes"] },
+  { pre: "4. She ", verb: "(not / play)", post: " the guitar.", ans: ["doesn't play", "does not play"] },
+  { pre: "5. Alex ", verb: "(take)", post: " photos of the city.", ans: ["takes"] },
+  { pre: "6. Sam ", verb: "(teach)", post: " Alex a new song.", ans: ["teaches"] }
+];
+const ex4Box = document.getElementById('ex4Box');
+ex4Items.forEach((item, idx) => {
+  totalQuestions++;
+  const key = `ex4_${idx}`;
+  const div = document.createElement('div');
+  div.className = 'q-block';
+  div.innerHTML = `
+    <div style="font-size:15px; line-height:2;">
+      ${item.pre}<input class="text-input inline-input" id="t4_${idx}" placeholder="${item.verb}" />${item.post}
+      <button class="btn btn-sm" style="margin-left:6px;" onclick="checkEx4(${idx})">Check</button>
+    </div>
+    <div class="fb-msg" id="fb4_${idx}"></div>`;
+  ex4Box.appendChild(div);
+});
+function checkEx4(idx) {
+  const raw = document.getElementById(`t4_${idx}`).value.trim();
+  const norm = raw.toLowerCase().replace(/’/g, "'");
+  const fb = document.getElementById(`fb4_${idx}`);
+  const ok = ex4Items[idx].ans.includes(norm);
+  fb.className = 'fb-msg ' + (ok ? 'fb-ok' : 'fb-err');
+  fb.textContent = ok ? '✓ Correct!' : `Try again! Check the spelling rule for ${ex4Items[idx].verb}.`;
+  answerLog[`ex4_${idx}`] = {
+    ex: 'Ex 4: Type Verb',
+    prompt: `${ex4Items[idx].pre}${ex4Items[idx].verb}${ex4Items[idx].post}`,
+    studentAns: raw || '(empty)',
+    correctAns: ex4Items[idx].ans[0],
+    isCorrect: ok
+  };
+  updateScoreUI();
+}
+
+// EX 5: FIX THE MISTAKE (4 items)
+const ex5Items = [
+  { q: "1. Wrong: 'She doesn't likes coffee.'", opts: ["She doesn't like coffee.", "She don't likes coffee."], ans: "She doesn't like coffee." },
+  { q: "2. Wrong: 'Does he plays football?'", opts: ["Does he play football?", "Do he plays football?"], ans: "Does he play football?" },
+  { q: "3. Wrong: 'He go to the park after school.'", opts: ["He goes to the park after school.", "He gos to the park after school."], ans: "He goes to the park after school." },
+  { q: "4. Wrong: 'Mia have a nice sketchbook.'", opts: ["Mia has a nice sketchbook.", "Mia haves a nice sketchbook."], ans: "Mia has a nice sketchbook." }
+];
+buildMC('ex5Box', 'Ex 5: Fix the Mistake', ex5Items, false);
+
+// EX 6: LISTENING & READING (4 items)
+const storyLines = [
+  "On Saturday morning, Mia does not go to school.",
+  "She wakes up at nine and drinks warm tea by the window.",
+  "After breakfast, she draws in her sketchbook and takes photos of the street.",
+  "In the afternoon, she rides her bike to the park and meets Alex.",
+  "Mia does not play the guitar, so she listens to Sam's music instead.",
+  "In the evening, she watches a film with her family and bakes apple pie."
+];
+let storySlow = false;
+function toggleStorySlow() {
+  storySlow = !storySlow;
+  document.getElementById('storySlowBtn').classList.toggle('active', storySlow);
+}
+function playStory() { speakSentences(storyLines, storySlow); }
+function toggleStoryText() {
+  const box = document.getElementById('storyBox');
+  const btn = document.getElementById('storyTransBtn');
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '🙈 Hide text' : '👁 Show text';
+}
+const ex6Items = [
+  { q: "1. Mia goes to school on Saturday morning.", opts: ["True", "False"], ans: "False" },
+  { q: "2. She rides her bike to the park in the afternoon.", opts: ["True", "False"], ans: "True" },
+  { q: "3. Mia plays the guitar in the park.", opts: ["True", "False"], ans: "False" },
+  { q: "4. In the evening, she watches a film and bakes apple pie.", opts: ["True", "False"], ans: "True" }
+];
+buildMC('ex6Box', 'Ex 6: Listening & Reading', ex6Items, false);
+
+updateScoreUI();
+
+// ==========================================
+// MOOD & FORMSPREE SUBMISSION
+// ==========================================
+let selectedMood = 'Not selected';
+function pickMood(btn, val) {
+  document.querySelectorAll('#moodRow .opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedMood = val;
+}
+
+async function submitHomework() {
+  // Auto-check any typed inputs in Ex 4 that student filled but didn't click Check on
+  ex4Items.forEach((_, idx) => {
+    const val = document.getElementById(`t4_${idx}`).value.trim();
+    if (val && !answerLog[`ex4_${idx}`]) checkEx4(idx);
+  });
+
+  const correctCount = Object.values(answerLog).filter(x => x.isCorrect).length;
+  const pct = totalQuestions ? Math.round((correctCount / totalQuestions) * 100) : 0;
+
+  // Build per-exercise summary
+  const byEx = {};
+  Object.values(answerLog).forEach(entry => {
+    if (!byEx[entry.ex]) byEx[entry.ex] = { ok: 0, answered: 0 };
+    byEx[entry.ex].answered++;
+    if (entry.isCorrect) byEx[entry.ex].ok++;
+  });
+  const summaryLines = Object.entries(byEx)
+    .map(([ex, st]) => `${ex}: ${st.ok} correct (${st.answered} answered)`)
+    .join('\n') || 'No auto-graded exercises answered yet.';
+
+  // Detailed breakdown
+  const detailLines = Object.values(answerLog)
+    .map(e => `[${e.isCorrect ? 'OK' : 'WRONG'}] ${e.ex} | ${e.prompt} -> Student: "${e.studentAns}" (Expected: "${e.correctAns}")`)
+    .join('\n') || 'No detailed answers recorded.';
+
+  // Writing section
+  const writingText = [
+    `1. Name & city: ${document.getElementById('w1').value.trim() || '(empty)'}`,
+    `2. Hobby: ${document.getElementById('w2').value.trim() || '(empty)'}`,
+    `3. Doesn't do: ${document.getElementById('w3').value.trim() || '(empty)'}`,
+    `4. Sunday: ${document.getElementById('w4').value.trim() || '(empty)'}`
+  ].join('\n');
+
+  const payload = {
+    student: 'Polina',
+    homework: 'Present Simple: He / She / It & Hobbies (Chicago)',
+    score: `${correctCount} / ${totalQuestions} (${pct}%)`,
+    mood: selectedMood,
+    summary_by_exercise: summaryLines,
+    writing_task: writingText,
+    detailed_breakdown: detailLines
+  };
+
+  const btn = document.getElementById('submitBtn');
+  const status = document.getElementById('submitStatus');
+  btn.disabled = true;
+  btn.textContent = '⏳ Sending...';
+
+  try {
+    const res = await fetch('https://formspree.io/f/xqpqnvkk', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      status.className = 'status-banner ok';
+      status.innerHTML = `<strong>✓ Sent to your teacher!</strong><br/>Score: <strong>${correctCount} / ${totalQuestions} (${pct}%)</strong>. Great job, Polina!`;
+      btn.textContent = '✓ Sent!';
+      speakText('Homework sent! Great job, Polina!');
+    } else {
+      throw new Error('Server returned ' + res.status);
+    }
+  } catch (err) {
+    status.className = 'status-banner err';
+    status.innerHTML = `<strong>Could not send automatically (check internet connection).</strong><br/>Your score is <strong>${correctCount} / ${totalQuestions} (${pct}%)</strong>. You can try clicking Send again or take a screenshot for your teacher.`;
+    btn.disabled = false;
+    btn.textContent = '📨 Try Sending Again';
+  }
+}
+</script>
+</body>
+</html>
